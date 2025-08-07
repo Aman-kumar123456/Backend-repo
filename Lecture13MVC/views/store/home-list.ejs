@@ -1,0 +1,55 @@
+<%-include('../partials/head') %>
+<body>
+  <header> 
+    <nav class="bg-white shadow-md p-4 flex items-center justify-between">
+    <div class="flex items-center">
+        <a href="/" class="text-red-500 text-2xl font-bold hover:text-red-600 transition duration-300">airbnb</a>
+    </div>
+
+    <div class="flex items-center space-x-6">
+        <a href="/add-home" class="text-gray-700 hover:text-red-500 font-medium transition duration-300">Add Home</a>
+        <a href="/bookings" class="text-gray-700 hover:text-red-500 font-medium transition duration-300">Bookings</a>
+        <a href="/favourite" class="text-gray-700 hover:text-red-500 font-medium transition duration-300">Favourite</a>
+        <a href="/index" class="text-gray-700 hover:text-red-500 font-medium transition duration-300">Home List</a>
+        <a href="/host-home-list" class="text-gray-700 hover:text-red-500 font-medium transition duration-300">Host Home List</a>
+    </div>
+</nav>
+  </header>
+  <main>
+    <div>
+      <h1>Welcome to airbnb</h1> 
+      <h1>here are our registered homes:</h1> 
+    </div>
+   <div class="container mx-auto p-4">
+        </div>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <% if (registerhome && registerhome.length > 0) { %>
+            <% registerhome.forEach(home => { %>
+                <li class="bg-white rounded-lg shadow-md overflow-hidden">
+                  <div height="400" width="400">
+          <img src="th.jpg" alt="<%= home.HouseName %>" class="w-full h-48 object-cover">
+
+                  </div>
+          <div class="p-4">
+            <h2 class="text-xl font-semibold text-gray-800 mb-2"><%= home.HouseName %></h2>
+            <p class="text-gray-600 mb-2"><%= home.Location %></p>
+            <div class="flex items-center justify-between">
+              <p class="text-lg font-bold text-indigo-100">$<%= home.Price %></p>
+              <div class="flex items-center">
+                <svg class="w-2 h-2 text-yellow-500 fill-current mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+                  <path d="M10 15l-5.878 3.09 1.176-6.545L.587 7.645l6.545-.952L10 1l2.868 5.693 6.545.952L14.706 11.545l1.176 6.545z"/>
+                </svg>
+                <span class="text-gray-700"><%= home.Rating %></span>
+              </div>
+            </div>
+          </div>
+        </li>
+<button class="bg-green-300 p-2">Book</button>
+            <% }); %>
+        <% } else { %>
+            <p class="col-span-full text-center text-gray-500">No homes registered yet.</p>
+        <% } %>
+    </ul>
+  </main>
+</body>
+</html>

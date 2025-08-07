@@ -1,0 +1,36 @@
+<%-include('../partials/head') %>
+</head>
+<body>
+  <h1>Register as a new User</h1>
+  <form action="/signup" method="POST">
+<%if(errors.length>0){%>
+<% errors.forEach(error=>{ %>
+<li><%= error %></li>
+ <% }) %>
+  <% } %>
+    <input type="text" name="firstname" placeholder="firstname" 
+    value="<%= oldInput.firstname?oldInput.firstname:''%>" required/>
+    <br>
+      <input type="text" name="lastname" placeholder="lastname"
+      value="<%= oldInput.lastname?oldInput.lastname:''%>" "/>
+    <br>
+
+       <input type="email" name="email" placeholder="Email" 
+       value="<%= oldInput.email?oldInput.email:''%>"  required/>
+    <br>
+      <input type="Password" name="password" placeholder="Password" required/>
+    <br>
+       <input type="Password" name="conformpassword" placeholder="conform your Password" required/>
+    <br>
+       <label><input type="radio" name="userType" value="guest" id="guest" checked/><span>guest</span></label>
+
+       <label></label><input type="radio" name="userType" value="host" id="host" checked/><span>host</span></label>
+    <br>
+       <input type="checkbox" name="terms" id="terms" required/><label for="terms">I agree to the terms and condition</label>
+           <br>
+      <input type="submit" value="Register" placeholder="register"/>
+
+  </form>
+
+</body>
+</html>

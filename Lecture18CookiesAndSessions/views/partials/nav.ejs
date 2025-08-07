@@ -1,0 +1,20 @@
+      <a href="/">airbnb</a>
+
+<% if(isLoggedIn){ %>
+       <a href="/add-home" margin-left="100" >Add Home</a>
+
+      <a href="/bookings">bookings</a>
+
+      <a href="/favourite">favourite</a>
+
+      <a href="/index">home-list</a>
+
+      <a href="/host-home-list">host-home-list</a>
+<% } %>
+<% if(!isLoggedIn){ %>
+      <a href="/Login">Sign In</a>
+<% }else{ %>
+<form action="/logout" method="POST">
+  <button type="submit">Logout</button>
+</form>
+<% } %>

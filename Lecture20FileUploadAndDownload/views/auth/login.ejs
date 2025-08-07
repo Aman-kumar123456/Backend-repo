@@ -1,0 +1,18 @@
+<%-include('../partials/head') %>
+</head>
+<body>
+  <h1>Login with your info</h1>
+  <form action="/login" method="POST">
+<%if(errors.length>0){%>
+<% errors.forEach(error=>{ %>
+<li><%= error %></li>
+ <% }) %>
+  <% } %>
+    <input type="email" name="email" placeholder="Email"  value="<%= oldInput.email?oldInput.email:''%>"required/>
+
+      <input type="password" name="password" placeholder="password" required/>
+
+      <input type="submit" placeholder="Submit"/>
+
+</body>
+</html>

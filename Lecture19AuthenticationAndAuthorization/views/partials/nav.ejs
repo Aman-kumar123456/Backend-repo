@@ -1,0 +1,29 @@
+      <a href="/">airbnb</a>
+
+<% if(isLoggedIn){ %>
+  <% if(user&&user.userType==='guest'){ %>
+
+          <a href="/store/bookings">bookings</a>
+
+      <a href="/favourite">favourite</a>
+
+      <a href="/store/index">home-list</a>
+
+<% } else {%>
+
+       <a href="/add-home" margin-left="100" >Add Home</a>
+
+
+      <a href="/host/host-home-list">host-home-list</a>
+<% } %>
+
+<% } %>
+<% if(!isLoggedIn){ %>
+      <a href="/Login">Login</a>
+      <a href="/Signup">Signup</a>
+
+<% }else{ %>
+<form action="/logout" method="POST">
+  <button type="submit">Logout</button>
+</form>
+<% } %>

@@ -1,0 +1,52 @@
+<%-include('../partials/head') %>
+<body>
+  <header> 
+    <div display="flex">
+
+
+
+<%-include('../partials/nav') %>
+
+
+
+    </div>
+  </header>
+  <main>
+    <div>
+      <h1>Welcome to airbnb</h1> 
+      <h1>here are our registered homes:</h1> 
+    </div>
+   <div class="container mx-auto p-4">
+        </div>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <% if (registerhome && registerhome.length > 0) { %>
+            <% registerhome.forEach(home => { %>
+                <li class="bg-white rounded-lg shadow-md overflow-hidden">
+                  <div height="400" width="400">
+          <img src="https://www.airbnb.co.in/rooms/1204992898574303632?check_in=2025-07-18&check_out=2025-07-20&photo_id=1957220143&source_impression_id=p3_1748598922_P3P0cDNyLxQ1SKRN&previous_page_section_name=1000" alt="<%= home.HouseName %>" class="w-full h-48 object-cover">
+
+                  </div>
+          <div class="p-4">
+            <h2 class="text-xl font-semibold text-gray-800 mb-2"><%= home.HouseName %></h2>
+            <p class="text-gray-600 mb-2"><%= home.Location %></p>
+            <div class="flex items-center justify-between">
+              <p class="text-lg font-bold text-indigo-100">$<%= home.Price %>/Night</p>
+              <div class="flex items-center">
+                <svg class="w-2 h-2 text-yellow-500 fill-current mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+                  <path d="M10 15l-5.878 3.09 1.176-6.545L.587 7.645l6.545-.952L10 1l2.868 5.693 6.545.952L14.706 11.545l1.176 6.545z"/>
+                </svg>
+                <span class="text-gray-700"><%= home.Rating %></span>
+              </div>
+            </div>
+          </div>
+        </li>
+<a class="bg-green-300 p-2" href="/homes/<%=home._id %>">Details</a>
+<%-include('../partials/favourite',{home:home}) %>
+            <% }); %>
+        <% } else { %>
+            <p class="col-span-full text-center text-gray-500">No homes registered yet.</p>
+        <% } %>
+    </ul>
+  </main>
+</body>
+</html>
